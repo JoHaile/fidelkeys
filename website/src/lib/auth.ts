@@ -21,9 +21,13 @@ export function safeEqual(a: string, b: string): boolean {
   return timingSafeEqual(leftPadded, rightPadded) && left.length === right.length;
 }
 
-const trustedOrigins = (process.env.BETTER_AUTH_TRUSTED_ORIGINS ?? "")
-  .split(",")
-  .map((origin) => origin.trim())
+const trustedOrigins = [
+  process.env.BETTER_AUTH_URL,
+  process.env.BETTER_AUTH_TRUSTED_ORIGINS,
+  "https://website-pied-five-77.vercel.app",
+]
+  .flatMap((value) => (value ?? "").split(","))
+  .map((origin) => origin.trim().replace(/\/$/, ""))
   .filter(Boolean);
 
 export const auth = betterAuth({

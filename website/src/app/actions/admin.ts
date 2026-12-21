@@ -39,18 +39,28 @@ export async function createAdmin(_prev: SignupState, formData: FormData): Promi
   }
 
   try {
-    await auth.api.signUpEmail({
+    const normalizedEmail = parsed.data.email.trim().toLowerCase();
+    const result = await auth.api.signUpEmail({
       body: {
         name: parsed.data.name,
-        email: parsed.data.email,
+        email: normalizedEmail,
         password: parsed.data.password,
       },
       // The only caller that knows the secret is this server-side action, so
       // the auth hook accepts the sign-up for exactly this request.
       headers: new Headers({ [SIGNUP_SECRET_HEADER]: expected }),
     });
-  } catch {
-    return { error: "Could not create that account. The email may already be registered." };
+
+    if (!result?.user) {
+      return { error: "Could not create that account. Try a different email address." };
+    }
+  } catch (error) {
+    const message = error instanceof Error ? error.message : "";
+    if (/already|exist|duplicate/i.test(message)) {
+      return { error: "That email is already registered. Sign in from /admin/login." };
+    }
+    console.error("admin: account creation failed:", message || "unknown error");
+    return { error: "Could not create that account. Please try again." };
   }
 
   redirect("/admin/login?created=1");
