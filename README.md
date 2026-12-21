@@ -1,7 +1,7 @@
 <p align="center"><img src="assets/icon/fidelkeys_256.png" width="112" alt="FidelKeys icon"></p>
 <h1 align="center">FidelKeys</h1>
 <p align="center"><b>Type Amharic (Ethiopic) on any Windows keyboard.</b><br>
-Native Rust · single portable <code>.exe</code> · ~450 KB · no network, no telemetry, no admin</p>
+Native Rust · single portable <code>.exe</code> · ~330 KB · no network, no telemetry, no admin</p>
 
 <p align="center">
   <a href="https://github.com/JoHaile/fidelkeys/releases/latest"><img src="https://img.shields.io/github/v/release/JoHaile/fidelkeys?color=2e7d32&amp;label=release" alt="Latest release"></a>
@@ -36,7 +36,7 @@ transliterates — it does not translate.
   never asks the app to press Backspace in your document.
 - **Works everywhere you type.** Notepad, browsers, chat apps, IDEs, search
   boxes — anything that accepts normal keyboard input.
-- **Tiny and instant.** A single native Rust executable of about 450 KB, no
+- **Tiny and instant.** A single native Rust executable of about 330 KB, no
   installer required, no background services, and effectively 0% idle CPU.
 - **A control panel that respects your desktop.** Native Direct2D/DirectWrite
   rendering, a dark Windows 11 title bar and rounded corners, crisp at any
@@ -239,9 +239,14 @@ Verified on Windows 11 Pro build 26300 (`stable-x86_64-pc-windows-gnu`
   policy, settings, the tray-click gate, Try-it preview, hotkey recorder,
   key-map browser, panel key capture, the delay slider and animation state).
 - `cargo build --release --workspace` — `target\release\FidelKeys.exe` is
-  **451,584 bytes**; the icon-and-version-stamped `dist\FidelKeys.exe` is
-  **464,896 bytes (~454 KB)**; the `fidelkeys-cli.exe` demo is 288,256 bytes.
-  The release build has no console window.
+  **451,584 bytes** on the GNU toolchain (`stable-x86_64-pc-windows-gnu`);
+  the icon-and-version-stamped `dist\FidelKeys.exe` from
+  `tools\build-release.ps1` is **464,896 bytes (~454 KB)** there. The GitHub
+  release workflow builds with the MSVC toolchain and publishes
+  `FidelKeys.exe` at **335,360 bytes (~328 KB)**; both were launched and
+  checked for version `0.1.0` and their SHA256 checksums. The
+  `fidelkeys-cli.exe` demo is 288,256 bytes. The release build has no console
+  window.
 - Live smoke tests on this machine: SERA and Power Ge'ez typing via synthetic
   keyboard input, pending-buffer Backspace, the toggle hotkey and
   `last_amharic` persistence, lone-key pause commit and click commit, settings
