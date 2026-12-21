@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - uses: Swatinem/rust-cache@v2
+
+      - name: Test
+        run: cargo test --workspace --locked
+
+      - name: Build release exe with icon and version info
+        run: powershell -ExecutionPolicy Bypass -File tools/build-release.ps1
+
+      - name: Upload portable exe artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FidelKeys
+          path: |
+            dist/FidelKeys.exe
+            dist/SHA256SUMS.txt
+          if-no-files-found: error

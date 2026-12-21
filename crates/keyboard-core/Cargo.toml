@@ -1,0 +1,8 @@
+[package]
+name = "keyboard-core"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Layout-agnostic Ethiopic typing engine for FidelKeys"
+
+[dependencies]

@@ -1,0 +1,9 @@
+[package]
+name = "fidelkeys-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Command-line demo for the FidelKeys typing engine"
+
+[dependencies]
+keyboard-core = { path = "../keyboard-core" }
