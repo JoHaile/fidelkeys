@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night-950: #040a07;
+  --color-night-900: #07110c;
+  --color-night-850: #0a1610;
+  --color-night-800: #0e1e16;
+  --color-night-700: #14291f;
+  --color-night-600: #1d3a2c;
+
+  --color-mint-200: #c5f7da;
+  --color-mint-300: #8df0b6;
+  --color-mint-400: #48dd8c;
+  --color-mint-500: #27c575;
+  --color-mint-600: #1a9e5d;
+
+  --color-fog-50: #f4faf6;
+  --color-fog-100: #eaf5ee;
+  --color-fog-200: #d3e5da;
+  --color-fog-300: #b9cdc1;
+  --color-fog-400: #8fa79a;
+  --color-fog-500: #6c8478;
+
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+  --font-amharic: "Ebrima", "Noto Sans Ethiopic", "Abyssinica SIL", "Nyala", sans-serif;
+  --font-mono: "Cascadia Mono", "Cascadia Code", Consolas, ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --animate-rise: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-pulse-soft: pulse-soft 2.8s ease-in-out infinite;
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes pulse-soft {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.45;
+    }
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    background-color: var(--color-night-950);
+    background-image:
+      radial-gradient(900px 620px at 6% -6%, rgba(39, 197, 117, 0.2), transparent 62%),
+      radial-gradient(760px 520px at 98% 4%, rgba(39, 197, 117, 0.09), transparent 60%);
+    background-attachment: fixed;
+    color: var(--color-fog-100);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: rgba(72, 221, 140, 0.32);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-mint-400);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply rounded-2xl border border-white/[0.07] bg-night-900/80 shadow-[0_28px_70px_-32px_rgba(0,0,0,0.85)] backdrop-blur-sm;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60 bg-mint-400 text-night-950 shadow-[0_10px_32px_-10px_rgba(72,221,140,0.65)] hover:-translate-y-0.5 hover:bg-mint-300;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60 border border-white/10 bg-white/[0.03] text-fog-100 hover:-translate-y-0.5 hover:border-mint-400/40 hover:bg-mint-400/10;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5 text-xs font-semibold tracking-wide text-fog-200;
+  }
+
+  .kbd {
+    @apply inline-flex min-w-9 items-center justify-center rounded-lg border border-white/15 border-b-2 border-b-white/25 bg-white/[0.06] px-2.5 py-1.5 font-mono text-xs font-semibold text-fog-100;
+  }
+
+  .field-label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-[0.14em] text-fog-400;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-white/10 bg-night-950/70 px-4 py-3 text-sm text-fog-100 placeholder:text-fog-500 transition focus:border-mint-400/60 focus:bg-night-950 focus:outline-none focus:ring-2 focus:ring-mint-400/20;
+  }
+
+  .amharic {
+    font-family: var(--font-amharic);
+  }
+
+  .mono {
+    font-family: var(--font-mono);
+  }
+
+  .section-title {
+    @apply font-display text-3xl font-bold tracking-tight text-fog-50 sm:text-4xl;
+  }
+
+  .section-kicker {
+    @apply mb-3 text-xs font-bold uppercase tracking-[0.22em] text-mint-400;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

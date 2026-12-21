@@ -1,0 +1,36 @@
+name: Website quality
+
+on:
+  pull_request:
+    paths:
+      - "website/**"
+  push:
+    branches: [main]
+    paths:
+      - "website/**"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Typecheck and production build
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: website
+    env:
+      DATABASE_URL: ${{ secrets.WEBSITE_DATABASE_URL }}
+      BETTER_AUTH_SECRET: ${{ secrets.WEBSITE_BETTER_AUTH_SECRET }}
+      BETTER_AUTH_URL: http://localhost:3000
+      ADMIN_SIGNUP_SECRET: ci-only-signup-secret
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: website/package-lock.json
+      - run: npm ci --no-fund --no-audit
+      - run: npm run typecheck
+      - run: npm run build
